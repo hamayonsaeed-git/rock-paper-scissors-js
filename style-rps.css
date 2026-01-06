@@ -1,0 +1,190 @@
+:root {
+  --dark-bg: #190051;
+  --darker-bg: #003348;
+  --accent-pink: #ff6ef0;
+  --accent-cyan: #0094b0;
+  --text-primary: #d1b9d9;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 10% 20%, rgba(255, 110, 240, 0.12), transparent 15%),
+    radial-gradient(900px 500px at 90% 80%, rgba(0, 148, 176, 0.12), transparent 18%),
+    linear-gradient(180deg, var(--dark-bg), var(--darker-bg));
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+    
+}
+
+/* ================= HEADER ================= */
+
+h1 {
+  background: linear-gradient(90deg, #190051, #003348);
+  color: var(--text-primary);
+  height: clamp(3.2rem, 8vh, 5rem);
+  line-height: clamp(3.2rem, 8vh, 5rem);
+  font-size: clamp(1.4rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: 2px;
+  box-shadow: var(--shadow-lg);
+  border-bottom: 2px solid var(--accent-pink);
+  margin-bottom: clamp(0.6rem, 1.5vh, 1.2rem);
+}
+
+/* ================= CHOICES ================= */
+
+.choices {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+  margin-bottom: clamp(0.8rem, 2vh, 1.5rem);
+  
+}
+
+.choice {
+  width: clamp(85px, 18vw, 165px);
+  height: clamp(85px, 18vw, 165px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 2px solid var(--glass-border);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.choice:hover {
+  transform: translateY(-6px) scale(1.05);
+  border-color: var(--accent-pink);
+  box-shadow: 0 0 40px rgba(255, 110, 240, 0.45);
+}
+
+.choice img {
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  border: 3px solid var(--accent-pink);
+}
+
+/* ================= SCORE BOARD ================= */
+
+.score-board {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1.2rem, 4vw, 4rem);
+  padding: clamp(10px, 2vw, 20px);
+  margin-bottom: clamp(0.8rem, 2vh, 1.5rem);
+}
+
+#your-score,
+#com-score {
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.score-board p{
+    font-weight: 600;
+    color: azure;
+}
+
+
+/* ================= MESSAGE ================= */
+
+.msg-container {
+  margin-bottom: clamp(0.6rem, 1.5vh, 1.2rem);
+  display: flex;
+  justify-content: center;
+}
+
+#msg {
+  background: linear-gradient(90deg, rgba(255,110,240,0.2), rgba(0,148,176,0.2));
+  color: white;
+  font-size: clamp(1.1rem, 3.5vw, 1.8rem);
+  padding: clamp(10px, 2vw, 15px) clamp(18px, 5vw, 30px);
+  border-radius: 50px;
+  border: 2px solid var(--accent-pink);
+  width: fit-content;
+  max-width: 90%;
+}
+
+/* ================= RESTART BUTTON ================= */
+
+button {
+  margin: clamp(0.6rem, 1.5vh, 1.2rem) auto;
+  background: none;
+  border: none;
+  width: fit-content;
+  display: flex;
+  justify-content: center;
+}
+
+button p {
+  background: linear-gradient(90deg, var(--accent-pink), var(--accent-cyan));
+  color: white;
+  font-size: clamp(1.1rem, 3.5vw, 1.8rem);
+  font-weight: 800;
+  padding: clamp(10px, 2vw, 14px) clamp(22px, 5vw, 36px);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  white-space: nowrap;
+}
+
+button p:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(255, 110, 240, 0.6);
+}
+
+/* ================= SHORT HEIGHT DEVICES ================= */
+
+@media (max-height: 650px) {
+  h1,
+  .choices,
+  .score-board,
+  .msg-container,
+  button {
+   
+  }
+}
+
+/* Utility */
+.hidden {
+  display: none !important;
+}
+
+
+/* ================= MOBILE FIX ================= */
+
+@media (max-width: 550px) {
+  .score-board {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .choice{
+    
+margin-top: 20%;
+  }
+}
